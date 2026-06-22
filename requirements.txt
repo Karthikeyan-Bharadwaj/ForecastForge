@@ -1,0 +1,14 @@
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.4
+pydantic>=2.6
+pyyaml>=6.0
+
+# API
+fastapi>=0.110
+uvicorn>=0.29
+
+# optional models (graceful fallback if missing)
+lightgbm>=4.3
+statsmodels>=0.14

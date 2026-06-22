@@ -1,0 +1,46 @@
+# ForecastForge configuration.
+seed: 42
+
+data:
+  csv_path: null            # null => synthetic M5-style data is generated
+  date_column: date
+  series_column: series_id
+  target_column: target
+  format: long              # long | wide
+  synthetic_series: 12
+  synthetic_length: 730
+  frequency: D
+
+features:
+  lags: [1, 7, 14, 28]
+  rolling_windows: [7, 28]
+  seasonality: 7            # weekly seasonality for MASE / seasonal-naive
+
+backtest:
+  mode: expanding           # expanding | sliding
+  initial: 540              # initial training length
+  horizon: 28
+  step: 28
+  window: 365               # used when mode == sliding
+  quantiles: [0.1, 0.5, 0.9]
+
+intervals:
+  alpha: 0.1                # 1 - alpha = 90% prediction interval
+  method: conformal         # conformal | quantile
+
+hierarchy:
+  enabled: true
+  method: mint              # bottom_up | mint
+  # grouping defined by the synthetic generator: store -> region -> total
+
+models:
+  seasonal_naive: { enabled: true }
+  ets: { enabled: true }
+  lgbm: { enabled: true }
+
+store:
+  db_path: artifacts/forecastforge.db
+
+api:
+  host: "127.0.0.1"
+  port: 8000
